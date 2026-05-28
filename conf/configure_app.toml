@@ -1,5 +1,8 @@
 [app]
 
+# PPO agent_ppo is implemented with PyTorch.
+use_which_deep_learning_framework = "pytorch"
+
 # Training paradigm: keep off-policy because local_aisrv_workflow rejects
 # kaiwudrl native on-policy. PPO freshness is controlled by FIFO replay limits.
 algorithm_on_policy_or_off_policy = "off-policy"

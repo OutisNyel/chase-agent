@@ -12,6 +12,7 @@ Training workflow for Gorge Chase PPO.
 
 import os
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -22,13 +23,17 @@ from tools.metrics_utils import get_training_metrics
 from tools.train_env_conf_validate import read_usr_conf
 
 
+_AGENT_DIR = Path(__file__).resolve().parents[1]
+_TRAIN_ENV_CONF = _AGENT_DIR / "conf" / "train_env_conf.toml"
+
+
 def workflow(envs, agents, logger=None, monitor=None, *args, **kwargs):
     last_save_model_time = time.time()
     env = envs[0]
     agent = agents[0]
 
     # Read user config / 读取用户配置
-    usr_conf = read_usr_conf("agent_ppo/conf/train_env_conf.toml", logger)
+    usr_conf = read_usr_conf(str(_TRAIN_ENV_CONF), logger)
     if usr_conf is None:
         logger.error(
             "usr_conf is None, please check agent_ppo/conf/train_env_conf.toml"
