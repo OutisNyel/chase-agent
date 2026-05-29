@@ -24,8 +24,8 @@ if __name__ == "__main__":
             "train_batch_size": "2",
             "dump_model_freq": "1",
             "preload_model": "False",
-            "app_conf": "code/conf/app_conf_gorge_chase_ppo_backup.toml",
-            "noselfplay_app_conf": "code/conf/app_conf_gorge_chase_ppo_backup.toml",
-            "selfplay_app_conf": "code/conf/app_conf_gorge_chase_ppo_backup.toml",
+            "app_conf": f"code/conf/app_conf_gorge_chase_{algorithm_name}.toml",
+            "noselfplay_app_conf": f"code/conf/app_conf_gorge_chase_{algorithm_name}.toml",
+            "selfplay_app_conf": f"code/conf/app_conf_gorge_chase_{algorithm_name}.toml",
         },
     )
