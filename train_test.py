@@ -10,8 +10,8 @@ Author: Tencent AI Arena Authors
 from kaiwudrl.common.utils.train_test_utils import run_train_test
 
 # To run the train_test, modify algorithm_name to one value in algorithm_name_list.
-algorithm_name_list = ["ppo", "ppo_adv1", "diy"]
-algorithm_name = "ppo"
+algorithm_name_list = ["ppo", "ppo_backup"]
+algorithm_name = "ppo_backup"
 
 
 if __name__ == "__main__":
@@ -23,5 +23,9 @@ if __name__ == "__main__":
             "preload_ratio": "0.2",
             "train_batch_size": "2",
             "dump_model_freq": "1",
+            "preload_model": "False",
+            "app_conf": "code/conf/app_conf_gorge_chase_ppo_backup.toml",
+            "noselfplay_app_conf": "code/conf/app_conf_gorge_chase_ppo_backup.toml",
+            "selfplay_app_conf": "code/conf/app_conf_gorge_chase_ppo_backup.toml",
         },
     )
