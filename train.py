@@ -7,13 +7,14 @@
 Author: Tencent AI Arena Authors
 """
 
+import os
 from pathlib import Path
 
-from kaiwudrl.common.utils.train_test_utils import run_train_test
+from kaiwudrl.common.utils.train_test_utils import run_train_test as run_local_training_session
 
 
-# To switch training behavior, select a profile below instead of editing helper
-# functions. Every profile must spell out its preload policy explicitly.
+# To switch training behavior, set ROOT_CHASE_TRAIN_PROFILE or edit this
+# default. Every profile must spell out its preload policy explicitly.
 train_profile_name = "ppo_backup"
 
 TRAIN_PROFILES = {
@@ -25,6 +26,7 @@ TRAIN_PROFILES = {
             "model_dir": "code/agent_ppo/ckpt",
             "model_id": "3713",
         },
+        "stop_on_checkpoint": False,
     },
     "ppo_backup": {
         "algorithm_name": "ppo_backup",
@@ -32,27 +34,47 @@ TRAIN_PROFILES = {
         "preload": {
             "enabled": False,
         },
+        "stop_on_checkpoint": False,
     },
 }
 
 BASE_TRAIN_ENV = {
-    "is_train_test": "False",
+    "is_train_test": "True",
     "replay_buffer_capacity": "128",
     "preload_ratio": "0.125",
     "train_batch_size": "8",
     "dump_model_freq": "1",
+    "max_save_model_file_count": "100000",
 }
 
 AUTO_PRELOAD_IDS = {"", "0", "auto", "unique"}
 
 
-def _selected_profile():
+def _env_bool(name, default):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+
+    raise ValueError(f"{name} must be a boolean value, got {value!r}")
+
+
+def _selected_profile(profile_name=None):
+    selected_name = profile_name or os.environ.get(
+        "ROOT_CHASE_TRAIN_PROFILE",
+        train_profile_name,
+    )
     try:
-        return TRAIN_PROFILES[train_profile_name]
+        return TRAIN_PROFILES[selected_name]
     except KeyError as exc:
         names = ", ".join(sorted(TRAIN_PROFILES))
         raise ValueError(
-            f"unknown train_profile_name={train_profile_name!r}; choose one of: {names}"
+            f"unknown train profile={selected_name!r}; choose one of: {names}"
         ) from exc
 
 
@@ -107,13 +129,26 @@ def _build_env_vars(profile):
     }
 
 
-if __name__ == "__main__":
-    profile = _selected_profile()
+def _stop_on_checkpoint(profile, override=None):
+    if override is not None:
+        return bool(override)
+    return _env_bool(
+        "ROOT_CHASE_STOP_ON_CHECKPOINT",
+        profile.get("stop_on_checkpoint", False),
+    )
+
+
+def train(profile_name=None, stop_on_checkpoint=None):
+    profile = _selected_profile(profile_name)
     algorithm_name = profile["algorithm_name"]
-    run_train_test(
+    run_local_training_session(
         algorithm_name=algorithm_name,
         algorithm_name_list=_algorithm_name_list(),
         env_vars=_build_env_vars(profile),
         check_model_method="listdir_count",
-        check_train_success_flag=False,
+        check_train_success_flag=_stop_on_checkpoint(profile, stop_on_checkpoint),
     )
+
+
+if __name__ == "__main__":
+    train()
