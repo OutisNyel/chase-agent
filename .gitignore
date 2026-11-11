@@ -6,3 +6,10 @@ __pycache__/
 
 .idea/
 
+# Checkpoints and model artifacts stay local.
+*.pkl
+*.pt
+*.pth
+agent_ppo/ckpt/
+agent_ppo_backup/ckpt/
+

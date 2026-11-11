@@ -1,0 +1,16 @@
+type(scope): Imperative summary, under 72 chars. @agent-tag
+
+# Why: the problem or motivation. What was wrong or missing?
+
+# What: the approach taken, and alternatives rejected if relevant.
+
+# Verification: commands run and their results. Say "not run" if untested.
+
+# Limits: known gaps, follow-ups, risks, or behaviour changes.
+
+# Footer (optional): Fixes #123 / Refs #123 / BREAKING CHANGE: ...
+#
+# types: feat fix refactor perf docs test build chore revert
+# scope: file, module, or area, e.g. native_train.py, agent_ppo, scripts
+# One commit = one purpose. Split unrelated changes into separate commits.
+# Lines starting with '#' are dropped by git.
