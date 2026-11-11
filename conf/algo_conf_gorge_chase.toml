@@ -6,6 +6,14 @@ train_workflow = "agent_ppo.workflow.train_workflow.workflow"
 eval_workflow = "tools.eval.workflow.eval_workflow.workflow"
 exam_workflow = "tools.eval.workflow.exam_workflow.workflow"
 
+[ppo_v0]
+actor_agent = "agent_ppo_v0.agent.Agent"
+learner_agent = "agent_ppo_v0.agent.Agent"
+aisrv_agent = "agent_ppo_v0.agent.Agent"
+train_workflow = "agent_ppo_v0.workflow.train_workflow.workflow"
+eval_workflow = "tools.eval.workflow.eval_workflow.workflow"
+exam_workflow = "tools.eval.workflow.exam_workflow.workflow"
+
 [ppo_backup]
 actor_agent = "agent_ppo_backup.agent.Agent"
 learner_agent = "agent_ppo_backup.agent.Agent"
