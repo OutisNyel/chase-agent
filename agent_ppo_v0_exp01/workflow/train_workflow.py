@@ -145,16 +145,16 @@ class EpisodeRunner:
 
                 # Build sample frame / 构造样本帧
                 frame = SampleData(
-                    obs=np.array(obs_data.feature, dtype=np.float32),
-                    legal_action=np.array(obs_data.legal_action, dtype=np.float32),
-                    act=np.array([act_data.action[0]], dtype=np.float32),
-                    reward=reward,
-                    done=np.array([float(done)], dtype=np.float32),
-                    reward_sum=np.zeros(1, dtype=np.float32),
-                    value=np.array(act_data.value, dtype=np.float32).flatten()[:1],
-                    next_value=np.zeros(1, dtype=np.float32),
-                    advantage=np.zeros(1, dtype=np.float32),
-                    prob=np.array(act_data.prob, dtype=np.float32),
+                    obs          = np.array(obs_data.feature, dtype      = np.float32),
+                    legal_action = np.array(obs_data.legal_action, dtype = np.float32),
+                    act          = np.array([act_data.action[0]], dtype  = np.float32),
+                    reward       = reward,
+                    done         = np.array([float(done)], dtype         = np.float32),
+                    reward_sum   = np.zeros(1, dtype                     = np.float32),
+                    value        = np.array(act_data.value, dtype        = np.float32).flatten()[:1],
+                    next_value   = np.zeros(1, dtype                     = np.float32),
+                    advantage    = np.zeros(1, dtype                     = np.float32),
+                    prob         = np.array(act_data.prob, dtype         = np.float32),
                 )
                 collector.append(frame)
 

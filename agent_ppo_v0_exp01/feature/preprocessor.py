@@ -47,13 +47,13 @@ class Preprocessor:
 
         将 env_obs 转换为特征向量、合法动作掩码和即时奖励。
         """
-        observation = env_obs["observation"]
-        frame_state = observation["frame_state"]
-        env_info = observation["env_info"]
-        map_info = observation["map_info"]
+        observation   = env_obs["observation"]
+        frame_state   = observation["frame_state"]
+        env_info      = observation["env_info"]
+        map_info      = observation["map_info"]
         legal_act_raw = observation["legal_action"]
 
-        self.step_no = observation["step_no"]
+        self.step_no  = observation["step_no"]
         self.max_step = env_info.get("max_step", 200)
 
         # Hero self features (4D) / 英雄自身特征
@@ -64,7 +64,8 @@ class Preprocessor:
         flash_cd_norm = _norm(hero["flash_cooldown"], MAX_FLASH_CD)
         buff_remain_norm = _norm(hero["buff_remaining_time"], MAX_BUFF_DURATION)
 
-        hero_feat = np.array([hero_x_norm, hero_z_norm, flash_cd_norm, buff_remain_norm], dtype=np.float32)
+        hero_feat = np.array([hero_x_norm, hero_z_norm, flash_cd_norm, buff_remain_norm], 
+            dtype=np.float32)
 
         # Monster features (5D x 2) / 怪物特征
         monsters = frame_state.get("monsters", [])
@@ -105,17 +106,16 @@ class Preprocessor:
                     flat_idx += 1
 
         # Legal action mask (8D) / 合法动作掩码
-        legal_action = [1] * 8
+        legal_action = [1 for _ in range(8)] 
         if isinstance(legal_act_raw, list) and legal_act_raw:
             if isinstance(legal_act_raw[0], bool):
                 for j in range(min(8, len(legal_act_raw))):
                     legal_action[j] = int(legal_act_raw[j])
-            else:
-                valid_set = {int(a) for a in legal_act_raw if int(a) < 8}
-                legal_action = [1 if j in valid_set else 0 for j in range(8)]
-
-        if sum(legal_action) == 0:
-            legal_action = [1] * 8
+            else: # act raw is indicator list
+                legal_action = [0] * 8
+                for action_id in map(int, legal_act_raw):
+                    if 0 <= action_id < len(legal_action):
+                        legal_action[action_id] = 1
 
         # Progress features (2D) / 进度特征
         step_norm = _norm(self.step_no, self.max_step)
