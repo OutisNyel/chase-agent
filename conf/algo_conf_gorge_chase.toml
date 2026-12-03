@@ -21,3 +21,11 @@ aisrv_agent = "agent_ppo_backup.agent.Agent"
 train_workflow = "agent_ppo_backup.workflow.train_workflow.workflow"
 eval_workflow = "tools.eval.workflow.eval_workflow.workflow"
 exam_workflow = "tools.eval.workflow.exam_workflow.workflow"
+
+[ppo_agy]
+actor_agent = "agent_ppo_agy.agent.Agent"
+learner_agent = "agent_ppo_agy.agent.Agent"
+aisrv_agent = "agent_ppo_agy.agent.Agent"
+train_workflow = "agent_ppo_agy.workflow.train_workflow.workflow"
+eval_workflow = "tools.eval.workflow.eval_workflow.workflow"
+exam_workflow = "tools.eval.workflow.exam_workflow.workflow"
