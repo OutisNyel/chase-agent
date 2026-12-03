@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-from agent_ppo_backup.feature.definition import SampleData, sample_process
+from agent_ppo.feature.definition import SampleData, sample_process
 from tools.metrics_utils import get_training_metrics
 from tools.train_env_conf_validate import read_usr_conf
 from common_python.utils.workflow_disaster_recovery import handle_disaster_recovery
@@ -33,7 +33,7 @@ def workflow(envs, agents, logger=None, monitor=None, *args, **kwargs):
     # Read user config / 读取用户配置
     usr_conf = read_usr_conf(str(_TRAIN_ENV_CONF), logger)
     if usr_conf is None:
-        logger.error("usr_conf is None, please check agent_ppo_backup/conf/train_env_conf.toml")
+        logger.error("usr_conf is None, please check agent_ppo/conf/train_env_conf.toml")
         return
 
     episode_runner = EpisodeRunner(

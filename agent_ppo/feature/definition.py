@@ -12,7 +12,7 @@ Data definitions, GAE computation for Gorge Chase PPO.
 
 import numpy as np
 from common_python.utils.common_func import create_cls, attached
-from agent_ppo_backup.conf.conf import Config
+from agent_ppo.conf.conf import Config
 
 
 # ObsData: feature=40D vector, legal_action=8D mask / 特征向量与合法动作掩码

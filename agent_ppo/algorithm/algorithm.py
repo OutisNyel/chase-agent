@@ -21,7 +21,7 @@ import os
 import time
 
 import torch
-from agent_ppo_backup.conf.conf import Config
+from agent_ppo.conf.conf import Config
 
 
 class Algorithm:

@@ -14,7 +14,7 @@ import torch
 import torch.nn as nn
 import numpy as np
 
-from agent_ppo_backup.conf.conf import Config
+from agent_ppo.conf.conf import Config
 
 
 def make_fc_layer(in_features, out_features):
