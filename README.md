@@ -104,3 +104,9 @@ python train_test.py
    - 如需通过 `Root-Chase` 原生脚本启动，同步在 `Root-Chase` 的 `harness/runner/native_train.py` 与 `ops/start_native_train.ps1` 中补充算法名。
 4. **权重与日志不入库**：
    - 训练产生的 `ckpt/`、`.pkl`、`.pt`、`.onnx` 与日志文件应保留在运行目录中，避免提交大体积二进制产物。
+
+---
+
+## 开源协议
+
+本仓库基于腾讯开悟「峡谷追猎」官方智能体模板开发，原模板文件中的版权声明予以保留；仓库内的自研代码与修改部分采用 [Apache License 2.0](LICENSE) 开源。
