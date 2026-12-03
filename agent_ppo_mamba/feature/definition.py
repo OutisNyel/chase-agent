@@ -8,7 +8,7 @@
 import numpy as np
 
 from common_python.utils.common_func import create_cls
-from agent_ppo.conf.conf import Config
+from agent_ppo_mamba.conf.conf import Config
 
 
 ObsData = create_cls("ObsData", feature=None, legal_action=None)

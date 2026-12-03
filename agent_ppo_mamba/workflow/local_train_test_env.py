@@ -7,7 +7,7 @@
 
 from __future__ import annotations
 
-from agent_ppo.conf.conf import Config
+from agent_ppo_mamba.conf.conf import Config
 
 
 _MOVE_DELTAS = (

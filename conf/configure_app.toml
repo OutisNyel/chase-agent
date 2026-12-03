@@ -1,6 +1,6 @@
 [app]
 
-# PPO agent_ppo is implemented with PyTorch.
+# PPO agent_ppo_mamba is implemented with PyTorch.
 use_which_deep_learning_framework = "pytorch"
 
 # Training paradigm: keep off-policy because local_aisrv_workflow rejects
@@ -25,10 +25,10 @@ model_file_sync_per_minutes = 1
 modelpool_max_save_model_count = 1
 
 # Post-train preload:
-# The initial learner model is loaded once from code/agent_ppo/ckpt.
-# preload_model_id=0 means agent_ppo load_model auto-loads the unique
+# The initial learner model is loaded once from code/agent_ppo_mamba/ckpt.
+# preload_model_id=0 means agent_ppo_mamba load_model auto-loads the unique
 # model.ckpt-*.pkl file in preload_model_dir.
 # Later checkpoints are still saved by the normal framework save path.
 preload_model = true
-preload_model_dir = "agent_ppo/ckpt"
+preload_model_dir = "agent_ppo_mamba/ckpt"
 preload_model_id = 0

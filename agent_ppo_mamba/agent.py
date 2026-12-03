@@ -14,11 +14,11 @@ torch.set_num_interop_threads(1)
 
 import numpy as np
 
-from agent_ppo.algorithm.algorithm import Algorithm
-from agent_ppo.conf.conf import Config
-from agent_ppo.feature.definition import ActData, ObsData
-from agent_ppo.feature.preprocessor import Preprocessor
-from agent_ppo.model.model import Model
+from agent_ppo_mamba.algorithm.algorithm import Algorithm
+from agent_ppo_mamba.conf.conf import Config
+from agent_ppo_mamba.feature.definition import ActData, ObsData
+from agent_ppo_mamba.feature.preprocessor import Preprocessor
+from agent_ppo_mamba.model.model import Model
 from kaiwudrl.interface.agent import BaseAgent
 
 

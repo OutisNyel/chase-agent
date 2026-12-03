@@ -10,7 +10,7 @@
 
 ```text
 chase-agent/
-├── agent_ppo/              # 主方案：CNN + MLP + Mamba 隐状态 PPO（9647 维观测，16 动作）
+├── agent_ppo_mamba/        # CNN + MLP + Mamba 隐状态 PPO（9647 维观测，16 动作）
 ├── agent_ppo_backup/       # 简化基线：MLP PPO（Docker 启动脚本默认算法）
 ├── agent_ppo_v0/           # 原始基线：40 维特征 + 8 方向移动 MLP PPO
 ├── agent_ppo_v0_exp01/     # 基于 agent_ppo_v0 的实验变体（算法/特征/workflow 调优）
@@ -42,7 +42,7 @@ chase-agent/
 
 | 算法名 (`[section]`) | 包目录 | 网络结构 | 观测维度 | 动作空间 | 关键超参数 / 说明 |
 |---|---|---|---|---|---|
-| `ppo` | `agent_ppo/` | 局部 CNN + 全局 CNN + 标量 MLP + Mamba | `9647`（`7×21×21` + `6×32×32` + `288` + `128`） | `16`（8 移动 + 8 闪现） | 带每局重置的隐状态与怪物辅助损失 |
+| `ppo` | `agent_ppo_mamba/` | 局部 CNN + 全局 CNN + 标量 MLP + Mamba | `9647`（`7×21×21` + `6×32×32` + `288` + `128`） | `16`（8 移动 + 8 闪现） | 带每局重置的隐状态与怪物辅助损失 |
 | `ppo_backup` | `agent_ppo_backup/` | 共享骨干 MLP（Actor / Critic） | `40` | `8`（移动） | 轻量基线，默认 Docker 脚本入口 |
 | `ppo_v0` | `agent_ppo_v0/` | MLP PPO | `40`（`[4, 5, 5, 16, 8, 2]`） | `8`（移动） | `GAMMA=0.99`, `LAMDA=0.95`, `LR=3e-4`, `CLIP=0.2` |
 | `ppo_agy` | `agent_ppo_agy/` | MLP PPO（带多组消融开关） | 默认 `90`（可切回 `40`/`48`） | `16` 或 `8` | `LR=5e-4`（稳定模式）, `GRAD_CLIP=0.5`，支持按环境变量做消融 |

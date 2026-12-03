@@ -17,7 +17,7 @@ def _add_line_panel(monitor, name, name_en, metric_names, expr_fn=None):
 
 
 def build_monitor():
-    """Create custom monitor panel configurations for agent_ppo."""
+    """Create custom monitor panel configurations for agent_ppo_mamba."""
     monitor = MonitorConfigBuilder()
     monitor.title("峡谷追猎")
 

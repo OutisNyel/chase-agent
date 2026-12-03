@@ -10,7 +10,7 @@ import time
 
 import numpy as np
 
-from agent_ppo.conf.conf import Config
+from agent_ppo_mamba.conf.conf import Config
 
 _DIRECTIONS_8 = (
     (0, 1),  # east

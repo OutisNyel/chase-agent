@@ -9,7 +9,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from agent_ppo.conf.conf import Config
+from agent_ppo_mamba.conf.conf import Config
 
 
 def _make_linear(in_features, out_features, gain=1.0):

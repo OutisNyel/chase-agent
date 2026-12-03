@@ -16,8 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
-from agent_ppo.conf.conf import Config
-from agent_ppo.feature.definition import SampleData, sample_process
+from agent_ppo_mamba.conf.conf import Config
+from agent_ppo_mamba.feature.definition import SampleData, sample_process
 from common_python.utils.workflow_disaster_recovery import handle_disaster_recovery
 from tools.metrics_utils import get_training_metrics
 from tools.train_env_conf_validate import read_usr_conf
@@ -36,7 +36,7 @@ def workflow(envs, agents, logger=None, monitor=None, *args, **kwargs):
     usr_conf = read_usr_conf(str(_TRAIN_ENV_CONF), logger)
     if usr_conf is None:
         logger.error(
-            "usr_conf is None, please check agent_ppo/conf/train_env_conf.toml"
+            "usr_conf is None, please check agent_ppo_mamba/conf/train_env_conf.toml"
         )
         return
 
