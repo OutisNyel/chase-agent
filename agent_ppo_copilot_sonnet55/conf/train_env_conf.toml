@@ -1,0 +1,27 @@
+[env_conf]
+# Maps used for training. Customize by keeping only desired map IDs, e.g. [1, 2] for maps 1 and 2.
+map = [1]
+
+# Whether to randomly select maps. true = randomly pick one from configured maps per episode, false = used sequentially.
+map_random = false
+
+# Number of treasures. Range: 0~10. When less than 10, spawn points are randomly chosen from available positions.
+treasure_count = 10
+
+# Number of speed buffs. Range: 0~2. When set to 1, one of the two buff positions is randomly chosen.
+buff_count = 2
+
+# Speed buff respawn cooldown in steps after being picked up. Range: 1~500.
+buff_cooldown = 200
+
+# Talent skill cooldown in steps. The skill enters cooldown after being cast. Range: 50~2000.
+talent_cooldown = 100
+
+# Steps before the second monster appears. Range: -1, 11~2000. -1 means random within 11~2000.
+monster_interval = 300
+
+# Steps before monster speed increases by one grid. Range: -1, 1~2000. -1 means random within 1~2000.
+monster_speedup = 500
+
+# Maximum steps per episode. The episode ends when this limit is reached. Range: 1~2000.
+max_step = 1000

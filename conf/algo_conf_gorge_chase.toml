@@ -22,6 +22,14 @@ train_workflow = "agent_ppo.workflow.train_workflow.workflow"
 eval_workflow = "tools.eval.workflow.eval_workflow.workflow"
 exam_workflow = "tools.eval.workflow.exam_workflow.workflow"
 
+[ppo_copilot_sonnet55]
+actor_agent = "agent_ppo_copilot_sonnet55.agent.Agent"
+learner_agent = "agent_ppo_copilot_sonnet55.agent.Agent"
+aisrv_agent = "agent_ppo_copilot_sonnet55.agent.Agent"
+train_workflow = "agent_ppo_copilot_sonnet55.workflow.train_workflow.workflow"
+eval_workflow = "tools.eval.workflow.eval_workflow.workflow"
+exam_workflow = "tools.eval.workflow.exam_workflow.workflow"
+
 [ppo_agy]
 actor_agent = "agent_ppo_agy.agent.Agent"
 learner_agent = "agent_ppo_agy.agent.Agent"
